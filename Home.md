@@ -1,8 +1,4 @@
-Adalah modul yang memungkinkan user memiliki tambahan properti yang tidak ada di modul `user`. Dengan modul ini, seorang user mungkin memiliki sangat banyak properti tanpa harus alter tabel setiap kali ingin menambah properti user baru.
-
-## Struktur Tabel
-
-Tabel `user_property` dipartisi menjadi 50 dengan property key `user`. Yang artinya, proses dengan tabel akan lebih cepat jika dalam where query ada selector `user`.
+Adalah modul yang memungkinkan user memiliki tambahan properti yang tidak ada di modul `user`. Dengan modul ini, seorang user mungkin memiliki sangat banyak properti tanpa harus alter tabel setiap kali ingin menambah properti baru.
 
 ## Konfigurasi
 
@@ -19,7 +15,8 @@ return [
     ...
     'user_property' => [
         'avatar' => [
-            'type' => 'image',
+            'form-position' => 'top-left',
+            'type' => 'file',
             'label' => 'Avatar',
             'rules' => [
                 'file' => 'image/*'
@@ -27,6 +24,7 @@ return [
             'format' => 'media'
         ],
         'birthday' => [
+            'form-position' => 'top-right',
             'type'  => 'date',
             'label' => 'Birthday',
             'rules' => [
@@ -38,4 +36,13 @@ return [
 ];
 ```
 
-Dengan penambahan seperti itu, maka service `user` kini mungkin memiliki properti `avatar` dan `birthday`. Properti ini hanya ada jika user sudah pernah mengisinya. Untuk mengaksesnya dari kontroler bisa dengan perintah `$this->user->avatar` dan `$this->user->birthday`.
+Dengan penambahan seperti itu, maka service `user` kini memiliki properti `avatar` dan `birthday`. Properti ini hanya ada jika user sudah pernah mengisinya. Untuk mengaksesnya dari kontroler bisa dengan perintah `$this->user->avatar` dan `$this->user->birthday`.
+
+Properti `form-position` adalah tambahan properti yang akan digunakan oleh module [admin-user](https://github.com/getphun/admin-user) untuk menentukan dimana field form tersebut akan ditempatkan. Nilai yang diterima adalah:
+
+1. left
+1. top-lef
+1. top-right
+1. center
+1. bottom-left
+1. bottom-right

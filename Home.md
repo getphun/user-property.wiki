@@ -13,6 +13,18 @@ Contoh di bawah adalah contoh sederhana cara menambahkan properti `avatar` dan `
 return [
     'name' => 'Phun',
     ...
+    'form' => [
+        'admin-user-profile' => [
+            'avatar' => [
+                'type' => 'file',
+                'label'=> 'Avatar',
+                'rules' => [
+                    'file' => 'image/*'
+                ]
+            ]
+        ]
+    ],
+
     'user_property' => [
         'avatar' => [
             'form-position' => 'top-left',
@@ -37,6 +49,8 @@ return [
 ```
 
 Dengan penambahan seperti itu, maka service `user` kini memiliki properti `avatar` dan `birthday`. Properti ini hanya ada jika user sudah pernah mengisinya. Untuk mengaksesnya dari kontroler bisa dengan perintah `$this->user->avatar` dan `$this->user->birthday`.
+
+Jika field yang ditambahkan adalah file uploader, maka field tersebut harus didaftarkan pada form `admin-user-profile`, tapi jika bukan, maka tidak perlu menambahkan form rules. Hal ini karena module uploader tidak mengenal dynamic form.
 
 Properti `form-position` adalah tambahan properti yang akan digunakan oleh module [admin-user](https://github.com/getphun/admin-user) untuk menentukan dimana field form tersebut akan ditempatkan. Nilai yang diterima adalah:
 

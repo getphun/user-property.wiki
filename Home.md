@@ -60,3 +60,20 @@ Properti `form-position` adalah tambahan properti yang akan digunakan oleh modul
 1. center
 1. bottom-left
 1. bottom-right
+
+## Formatter
+
+Module ini membawa formatter yang bertugas mengisi properti user dan memformatnya sesuai dengan konfigurasi seperti di atas. Untuk memformat user, silahkan gunakan library bawaan module seperti contoh di bawah:
+
+```php
+<?php
+
+$fetch = false; // true;
+
+// single user
+$user = \UserProperty\Libraray\Formatter::format($user, $fetch);
+
+// multiple user
+$propaskey = false; // 'id';
+$users = \UserProperty\Library\Formatter::formatMany($users, $propaskey, $fetch);
+```
